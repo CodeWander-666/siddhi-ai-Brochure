@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIDDHIAI - Expert Data Scientists | Tech & Digital Marketing Brochure</title>
+    <style>
+        :root {
+            --bg: #f5f5f0;
+            --surface: #ffffff;
+            --primary: #0a0e27;
+            --primary-light: #1a1f45;
+            --gold: #c8963e;
+            --gold-light: #d4a853;
+            --gold-pale: #fdf3e0;
+            --text: #1a1a2e;
+            --text-muted: #5a5a70;
+            --text-light: #777;
+            --border: #e0ddd5;
+            --accent-green: #2e7d32;
+            --accent-teal: #0d7377;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --radius-lg: 20px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .top-bar {
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .top-bar span { opacity: 0.9; }
+        .top-bar .loc-dot {
+            display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+            background: var(--gold-light); margin-right: 4px;
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot { 0%,100% { box-shadow: 0 0 0 0 rgba(212,168,83,0.6); } 50% { box-shadow: 0 0 0 10px rgba(212,168,83,0); } }
+
+        .brochure-wrapper { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+        .brochure {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .brochure-header {
+            background: var(--primary);
+            color: #fff;
+            padding: 32px 36px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .brochure-header::after {
+            content: ''; position: absolute; bottom: -30px; left: 50%;
+            transform: translateX(-50%); width: 200px; height: 60px;
+            background: var(--gold-light); opacity: 0.08; border-radius: 50%; filter: blur(30px);
+        }
+        .brochure-header .logo-icon { font-size: 3rem; margin-bottom: 6px; display: block; }
+        .brochure-header h1 {
+            font-family: var(--font-heading); font-size: 2.4rem; letter-spacing: 3px;
+            font-weight: 700; color: #fff; margin: 0; line-height: 1.2;
+        }
+        .brochure-header .tagline { font-size: 0.95rem; letter-spacing: 2px; color: var(--gold-light); margin-top: 6px; font-weight: 500; text-transform: uppercase; }
+        .brochure-header .subtitle { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 4px; letter-spacing: 1px; }
+
+        .location-strip {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+            padding: 14px 20px; background: #fafaf7; border-bottom: 1px solid var(--border);
+            font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.4px; font-weight: 500;
+        }
+        .location-strip .loc { display: flex; align-items: center; gap: 5px; }
+        .location-strip .loc::before { content: '📍'; font-size: 0.75rem; }
+
+        .section-title {
+            text-align: center; padding: 28px 20px 8px;
+            font-family: var(--font-heading); font-size: 1.6rem; color: var(--primary);
+            letter-spacing: 1px; position: relative;
+        }
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background: var(--gold); margin: 10px auto 0; border-radius: 2px; }
+        .section-subtitle { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; }
+
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px; padding: 16px 28px 28px;
+        }
+        .service-card {
+            background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 22px 20px 20px; transition: var(--transition); position: relative;
+            cursor: pointer; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+        }
+        .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--gold-light); }
+        .service-card .card-badge {
+            position: absolute; top: -1px; right: 20px; background: var(--gold); color: #fff;
+            font-size: 0.7rem; font-weight: 700; padding: 5px 14px; border-radius: 0 0 8px 8px;
+            letter-spacing: 0.5px; text-transform: uppercase;
+        }
+        .service-card .card-icon { font-size: 2rem; margin-bottom: 8px; }
+        .service-card h3 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--primary); margin: 0 0 4px; letter-spacing: 0.5px; }
+        .service-card .price { font-size: 1.5rem; font-weight: 700; color: var(--accent-teal); margin: 6px 0 10px; letter-spacing: 0.5px; }
+        .service-card .price small { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+        .service-card ul { list-style: none; padding: 0; margin: 0; flex-grow: 1; }
+        .service-card ul li { font-size: 0.82rem; color: var(--text-muted); padding: 4px 0 4px 20px; position: relative; line-height: 1.5; }
+        .service-card ul li::before { content: '✓'; position: absolute; left: 0; top: 4px; color: var(--accent-green); font-weight: 700; font-size: 0.7rem; }
+        .highlight-feature { display: inline-block; background: #fff8e1; color: #b8860b; font-weight: 600; font-size: 0.7rem; padding: 3px 9px; border-radius: 20px; margin-top: 8px; letter-spacing: 0.3px; }
+
+        .expertise-bar {
+            background: var(--primary-light); color: #fff; text-align: center; padding: 18px 24px;
+            font-size: 0.85rem; letter-spacing: 0.5px; display: flex; align-items: center;
+            justify-content: center; gap: 10px; flex-wrap: wrap;
+        }
+        .expertise-bar strong { color: var(--gold-light); font-size: 1rem; }
+
+        .form-section {
+            padding: 28px 28px 36px; border-top: 2px solid var(--border); background: #fdfdfb;
+        }
+        .form-section .form-heading { font-family: var(--font-heading); font-size: 1.3rem; color: var(--primary); text-align: center; margin-bottom: 6px; letter-spacing: 1px; }
+        .form-section .form-subheading { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 22px; }
+        .form-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+        .form-group { flex: 1 1 220px; display: flex; flex-direction: column; }
+        .form-group label { font-size: 0.78rem; font-weight: 600; color: var(--text); margin-bottom: 4px; letter-spacing: 0.3px; }
+        .form-group input, .form-group textarea {
+            padding: 11px 14px; border: 2px solid var(--border); border-radius: var(--radius-sm);
+            font-family: var(--font-body); font-size: 0.9rem; transition: var(--transition);
+            background: #fff; color: var(--text); resize: vertical;
+        }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,150,62,0.08); }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+        .checkbox-pill {
+            display: flex; align-items: center; gap: 7px; background: #fff;
+            border: 2px solid var(--border); border-radius: 30px; padding: 9px 16px;
+            cursor: pointer; transition: var(--transition); font-size: 0.8rem; font-weight: 500; user-select: none;
+        }
+        .checkbox-pill:hover { border-color: var(--gold-light); background: #fffdf7; }
+        .checkbox-pill input { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; }
+        .checkbox-pill:has(input:checked) { border-color: var(--gold); background: var(--gold-pale); font-weight: 600; }
+
+        .agreement-box {
+            background: #fff; border: 2px dashed var(--border); border-radius: var(--radius);
+            padding: 16px 20px; text-align: center; margin-top: 8px; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+        }
+        .agreement-box label { font-size: 0.85rem; font-weight: 500; color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .agreement-box input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); }
+
+        .invoice-preview {
+            background: #f9f9f5; border-radius: var(--radius-sm); padding: 12px 20px;
+            margin: 10px 0 18px; font-size: 0.9rem; color: var(--text-muted);
+            text-align: center; border: 1px solid var(--border); display: none;
+        }
+        .invoice-preview strong { color: var(--primary); font-family: monospace; font-size: 1.1rem; }
+
+        .submit-row { text-align: center; margin-top: 10px; }
+        .btn-submit {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 40px;
+            font-size: 1rem; font-weight: 700; letter-spacing: 0.8px;
+            background: var(--primary); color: #fff; border: none; border-radius: 40px;
+            cursor: pointer; transition: var(--transition); box-shadow: 0 6px 24px rgba(10,14,39,0.3);
+            text-transform: uppercase;
+        }
+        .btn-submit:hover { background: #1a1f45; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(10,14,39,0.4); }
+        .btn-submit:active { transform: scale(0.97); }
+        .btn-submit:disabled { opacity: 0.6; pointer-events: none; }
+
+        .toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: #1a1a2e; color: #fff; padding: 12px 24px; border-radius: 30px;
+            font-size: 0.85rem; z-index: 9999; opacity: 0; pointer-events: none;
+            transition: opacity 0.4s; letter-spacing: 0.3px; box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+        }
+        .toast.show { opacity: 1; pointer-events: auto; }
+        .toast.error { background: #c0392b; }
+        .toast.success { background: #1b5e20; }
+
+        .brochure-footer {
+            text-align: center; padding: 16px 20px; background: #fafaf7;
+            border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-muted);
+            letter-spacing: 0.4px;
+        }
+        .brochure-footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .brochure-header h1 { font-size: 1.6rem; letter-spacing: 2px; }
+            .brochure-header .tagline { font-size: 0.75rem; }
+            .services-grid { grid-template-columns: 1fr; padding: 12px 16px 20px; }
+            .form-section { padding: 20px 16px 28px; }
+            .form-row { flex-direction: column; gap: 10px; }
+            .checkbox-group { gap: 6px; }
+            .checkbox-pill { padding: 7px 12px; font-size: 0.72rem; }
+            .btn-submit { padding: 12px 28px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <span><span class="loc-dot"></span> BANGLORE</span>
+    <span><span class="loc-dot"></span> INDORE</span>
+    <span><span class="loc-dot"></span> GWALIOR</span>
+    <span><span class="loc-dot"></span> ASSAM</span>
+    <span><span class="loc-dot"></span> BHOPAL</span>
+    <span style="margin-left:8px;">📞 +91 6261031710</span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="brochure-wrapper">
+    <div class="brochure">
+        <!-- HEADER -->
+        <div class="brochure-header">
+            <span class="logo-icon">🧠</span>
+            <h1>SIDDHIAI</h1>
+            <div class="tagline">A Group of Expert Data Scientists</div>
+            <div class="subtitle">Tech &amp; Digital Marketing Excellence</div>
+        </div>
+
+        <div class="location-strip">
+            <span class="loc">Bangalore</span>
+            <span class="loc">Indore</span>
+            <span class="loc">Gwalior</span>
+            <span class="loc">Assam</span>
+            <span class="loc">Bhopal</span>
+        </div>
+
+        <div style="text-align:center;padding:18px 28px 6px;color:var(--text-muted);font-size:0.88rem;line-height:1.7;">
+            <strong style="color:var(--primary);">SIDDHIAI</strong> is a collective of elite <strong>data scientists</strong>, full-stack developers, and digital strategists. We transform businesses through <strong>AI-driven marketing</strong>, programmatic SEO, and high-performance web solutions — at startup-friendly pricing.
+        </div>
+
+        <div class="section-title">📦 Our Services &amp; Pricing</div>
+        <div class="section-subtitle">Transparent pricing. Enterprise-grade results.</div>
+
+        <div class="services-grid">
+            <!-- Card 1 -->
+            <div class="service-card">
+                <div class="card-badge">Bestseller</div>
+                <div class="card-icon">🌐</div>
+                <h3>Static Website</h3>
+                <div class="price">₹7,999 <small>one-time</small></div>
+                <ul>
+                    <li>Up to <strong>5 pages</strong> — perfect for small businesses</li>
+                    <li>Mobile-responsive &amp; lightning-fast</li>
+                    <li>SEO-friendly HTML5 structure</li>
+                    <li>Contact form with spam protection</li>
+                    <li>Delivery in <strong>5–7 business days</strong></li>
+                    <li>Free 1-month basic hosting support</li>
+                </ul>
+                <span class="highlight-feature">⭐ Ideal for startups &amp; portfolios</span>
+            </div>
+            <!-- Card 2 -->
+            <div class="service-card">
+                <div class="card-badge">Advanced</div>
+                <div class="card-icon">⚡</div>
+                <h3>Dynamic Next.js Website</h3>
+                <div class="price">₹12,999 <small>one-time</small></div>
+                <ul>
+                    <li>Up to <strong>15 dynamic pages</strong> with SSR</li>
+                    <li>Built on <strong>Next.js</strong> — blazing fast &amp; scalable</li>
+                    <li>Admin dashboard for content management</li>
+                    <li>API integrations &amp; database connectivity</li>
+                    <li>Premium UI/UX with modern design system</li>
+                    <li>Code-splitting for instant page loads</li>
+                </ul>
+                <span class="highlight-feature">🚀 Best for scaling businesses</span>
+            </div>
+            <!-- Card 3 -->
+            <div class="service-card">
+                <div class="card-icon">📍</div>
+                <h3>GMB SEO</h3>
+                <div class="price">₹8,999 <small>/month</small></div>
+                <ul>
+                    <li><strong>Google My Business</strong> full optimization</li>
+                    <li>Local search ranking boost — appear in the top 3</li>
+                    <li>Review generation &amp; reputation management</li>
+                    <li>Competitor gap analysis &amp; strategy</li>
+                    <li>Weekly performance dashboard</li>
+                    <li>Maps ranking domination</li>
+                </ul>
+                <span class="highlight-feature">📈 Dominate local search</span>
+            </div>
+            <!-- Card 4 -->
+            <div class="service-card">
+                <div class="card-badge">🔥 Viral Guarantee</div>
+                <div class="card-icon">📱</div>
+                <h3>Social Media Automation</h3>
+                <div class="price">₹9,999 <small>/month</small></div>
+                <ul>
+                    <li><strong>Facebook + Instagram</strong> full management</li>
+                    <li><strong>Guaranteed 2 viral posts</strong> per month</li>
+                    <li><strong>FREE Bluetick Verification</strong> included</li>
+                    <li>Content calendar &amp; hashtag strategy</li>
+                    <li>Automated scheduling &amp; posting</li>
+                    <li>Engagement boosting &amp; community growth</li>
+                </ul>
+                <span class="highlight-feature">✅ Bluetick + Viral Reach</span>
+            </div>
+            <!-- Card 5 -->
+            <div class="service-card">
+                <div class="card-icon">🔍</div>
+                <h3>SEO Dominant</h3>
+                <div class="price">₹9,999 <small>/month</small></div>
+                <ul>
+                    <li><strong>Programmatic SEO</strong> — scale content 10x</li>
+                    <li>On-site optimization (meta, schema, speed)</li>
+                    <li>Off-site SEO &amp; high-authority backlinks</li>
+                    <li>Deep keyword research &amp; clustering</li>
+                    <li>Technical SEO audit &amp; fixes</li>
+                    <li>Monthly ranking &amp; traffic reports</li>
+                </ul>
+                <span class="highlight-feature">🏆 Enterprise SEO at startup cost</span>
+            </div>
+            <!-- Card 6 -->
+            <div class="service-card">
+                <div class="card-badge">Premium Free</div>
+                <div class="card-icon">💼</div>
+                <h3>LinkedIn Optimization</h3>
+                <div class="price">₹9,999 <small>/month</small></div>
+                <ul>
+                    <li><strong>FREE LinkedIn Premium</strong> included</li>
+                    <li>Profile overhaul for maximum visibility</li>
+                    <li>Content strategy for thought leadership</li>
+                    <li>Network growth &amp; connection tactics</li>
+                    <li>Lead generation funnel optimization</li>
+                    <li>Weekly activity &amp; growth reports</li>
+                </ul>
+                <span class="highlight-feature">🎯 Personal branding powerhouse</span>
+            </div>
+        </div>
+
+        <div class="expertise-bar">
+            🧠 <strong>Our Experts</strong> — Data Scientists • Full-Stack Engineers • SEO Strategists • Growth Hackers — <strong>Situated Across India</strong>
+        </div>
+
+        <!-- FORM SECTION (no signature, just agree & submit) -->
+        <div class="form-section" id="formSection">
+            <div class="form-heading">📝 Let's Get Started</div>
+            <div class="form-subheading">Fill your details, select services, and agree to submit — we'll reply within 24 hours.</div>
+
+            <form id="brochureForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientName">Full Name *</label>
+                        <input type="text" id="clientName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientEmail">Email Address *</label>
+                        <input type="email" id="clientEmail" placeholder="your@email.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientPhone">Phone Number *</label>
+                        <input type="tel" id="clientPhone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientCompany">Company / Business Name</label>
+                        <input type="text" id="clientCompany" placeholder="Your company (optional)">
+                    </div>
+                </div>
+
+                <label style="font-weight:600;font-size:0.8rem;display:block;margin-bottom:6px;letter-spacing:0.3px;">
+                    📌 Services You're Interested In:
+                </label>
+                <div class="checkbox-group" id="serviceCheckboxes">
+                    <label class="checkbox-pill"><input type="checkbox" value="Static Website - ₹7,999"> Static Website</label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Dynamic Next.js Website - ₹12,999"> Dynamic Next.js</label>
+                    <label class="checkbox-pill"><input type="checkbox" value="GMB SEO - ₹8,999/m"> GMB SEO</label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Social Media Automation - ₹9,999/m"> Social Media</label>
+                    <label class="checkbox-pill"><input type="checkbox" value="SEO Dominant - ₹9,999/m"> SEO Dominant</label>
+                    <label class="checkbox-pill"><input type="checkbox" value="LinkedIn Optimization - ₹9,999/m"> LinkedIn Opt.</label>
+                </div>
+
+                <div class="form-group" style="margin-bottom:14px;">
+                    <label for="clientNotes">Additional Notes / Requirements</label>
+                    <textarea id="clientNotes" rows="2" placeholder="Any specific needs or questions..."></textarea>
+                </div>
+
+                <!-- Agreement & Invoice Preview -->
+                <div class="agreement-box">
+                    <label>
+                        <input type="checkbox" id="agreeTerms" required>
+                        I agree to the <strong>service terms</strong> &amp; authorize SIDDHIAI to contact me *
+                    </label>
+                </div>
+                <div class="invoice-preview" id="invoicePreview">
+                    🧾 Agreement Reference: <strong id="invoiceNumberDisplay"></strong>
+                </div>
+
+                <div class="submit-row">
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        ✅ Agree &amp; Submit Inquiry
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="brochure-footer">
+            📞 <a href="tel:+916261031710">+91 6261031710</a> &nbsp;|&nbsp;
+            ✉️ contact@siddhiai.com &nbsp;|&nbsp;
+            🌍 Pan-India Presence — Bangalore • Indore • Gwalior • Assam • Bhopal
+            <br>
+            <small style="color:#aaa;">© 2026 SIDDHIAI — A Group of Expert Data Scientists. All rights reserved.</small>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Toast function
+        function showToast(msg, type = '') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = 'toast ' + type + ' show';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { toast.className = 'toast'; }, 3500);
+        }
+
+        // Generate a random invoice number like SID-X7K2
+        function generateInvoiceNumber() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 4; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return 'SID-' + code;
+        }
+
+        // Handle form submission
+        document.getElementById('brochureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const clientName = document.getElementById('clientName').value.trim();
+            const clientEmail = document.getElementById('clientEmail').value.trim();
+            const clientPhone = document.getElementById('clientPhone').value.trim();
+            const clientCompany = document.getElementById('clientCompany').value.trim() || 'N/A';
+            const clientNotes = document.getElementById('clientNotes').value.trim() || 'None';
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+
+            if (!clientName || !clientEmail || !clientPhone) {
+                showToast('⚠️ Please fill in all required fields (Name, Email, Phone).', 'error');
+                return;
+            }
+            if (!agreeTerms) {
+                showToast('⚠️ You must agree to the terms before submitting.', 'error');
+                return;
+            }
+
+            // Gather selected services
+            const checkboxes = document.querySelectorAll('#serviceCheckboxes input[type="checkbox"]:checked');
+            let selectedServices = [];
+            checkboxes.forEach(cb => selectedServices.push(cb.value));
+            const servicesStr = selectedServices.length > 0 ? selectedServices.join(', ') : 'General Inquiry';
+
+            // Generate invoice number
+            const invoiceNumber = generateInvoiceNumber();
+
+            // Show invoice preview briefly
+            const invoicePreview = document.getElementById('invoicePreview');
+            document.getElementById('invoiceNumberDisplay').textContent = invoiceNumber;
+            invoicePreview.style.display = 'block';
+
+            // Disable button briefly to avoid double clicks
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Redirecting...';
+
+            // Build WhatsApp message
+            const date = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+            const waMessage =
+                `🟢 *New Service Inquiry from Brochure*%0A%0A` +
+                `🧾 *Agreement Ref:* ${invoiceNumber}%0A` +
+                `📅 Date: ${date}%0A%0A` +
+                `👤 *Name:* ${encodeURIComponent(clientName)}%0A` +
+                `📧 *Email:* ${encodeURIComponent(clientEmail)}%0A` +
+                `📞 *Phone:* ${encodeURIComponent(clientPhone)}%0A` +
+                `🏢 *Company:* ${encodeURIComponent(clientCompany)}%0A%0A` +
+                `📦 *Services:* ${encodeURIComponent(servicesStr)}%0A` +
+                `📝 *Notes:* ${encodeURIComponent(clientNotes)}%0A%0A` +
+                `✅ _Authenticated submission. Please confirm receipt._`;
+
+            const waURL = `https://wa.me/916261031710?text=${waMessage}`;
+
+            // Redirect to WhatsApp after a tiny delay to show invoice number
+            setTimeout(() => {
+                window.open(waURL, '_blank');
+                // Re-enable button after redirect
+                submitBtn.disabled = false;
+                submitBtn.textContent = '✅ Agree & Submit Inquiry';
+                // Keep invoice preview visible
+                showToast('✅ Inquiry submitted! Redirecting to WhatsApp...', 'success');
+            }, 800);
+        });
+
+        // Clicking on service cards toggles corresponding checkbox
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const cardTitle = this.querySelector('h3').textContent.trim();
+                const pills = document.querySelectorAll('#serviceCheckboxes .checkbox-pill');
+                pills.forEach(pill => {
+                    const pillText = pill.textContent.trim();
+                    if (pillText.includes(cardTitle.substring(0,8)) || cardTitle.includes(pillText.substring(0,8))) {
+                        const cb = pill.querySelector('input');
+                        if (cb) {
+                            cb.checked = !cb.checked;
+                            // Update visual
+                            if (cb.checked) {
+                                pill.style.borderColor = 'var(--gold)';
+                                pill.style.background = 'var(--gold-pale)';
+                            } else {
+                                pill.style.borderColor = 'var(--border)';
+                                pill.style.background = '#fff';
+                            }
+                        }
+                    }
+                });
+                document.getElementById('formSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        console.log('✅ SIDDHIAI Brochure Ready — No PDF, direct WhatsApp redirect with invoice reference.');
+    })();
+</script>
+</body>
+</html>
